@@ -1,0 +1,4 @@
+import { MovieGrid } from "@/components/movie/movie-grid";
+import { searchMovies } from "@/lib/tmdb/client";
+export const dynamic = "force-dynamic";
+export default async function SearchPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) { const { q = "" } = await searchParams; const query = q.trim().slice(0, 100); const movies = await searchMovies(query); return <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6"><h1 className="text-2xl font-bold">{query ? `Hasil pencarian: “${query}”` : "Cari film"}</h1>{query ? movies.length ? <div className="mt-8"><MovieGrid movies={movies}/></div> : <p className="mt-8 text-zinc-400">Tidak ada film yang cocok. Coba kata kunci lain.</p> : <p className="mt-3 text-zinc-400">Masukkan minimal dua karakter pada pencarian di navbar.</p>}</main>; }

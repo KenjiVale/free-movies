@@ -1,0 +1,2 @@
+"use client";
+export default function ErrorPage({ reset }: { error: Error; reset: () => void }) { return <main className="mx-auto max-w-xl px-4 py-24 text-center"><h1 className="text-2xl font-bold">Data film tidak dapat dimuat</h1><p className="mt-3 text-zinc-400">Periksa koneksi dan konfigurasi TMDB Anda, lalu coba lagi.</p><button onClick={reset} className="mt-6 rounded-lg bg-red-600 px-4 py-2 font-medium hover:bg-red-500">Coba lagi</button></main>; }
